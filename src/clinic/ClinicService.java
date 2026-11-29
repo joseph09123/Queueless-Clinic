@@ -1,5 +1,4 @@
-
-package ClinicQ;
+package clinic;
 
 import java.util.Scanner;
 
