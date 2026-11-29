@@ -1,4 +1,3 @@
-
 package clinic;
 
 public class ClinicPolicy {
