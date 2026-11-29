@@ -1,5 +1,5 @@
 
-package ClinicQ;
+package clinic;
 
 public class ClinicPolicy {
 
