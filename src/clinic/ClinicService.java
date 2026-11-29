@@ -1,14 +1,22 @@
+
 package ClinicQ;
 
 import java.util.Scanner;
 
 public class ConsultationService {
 
-    String serviceName;
+    private String serviceName;
+
+    public ConsultationService() {
+        serviceName = "";
+    }
+
+    public String getServiceName() {
+        return serviceName;
+    }
 
     public void selectService(Scanner input) {
 
-        // Check if input is available
         if (input == null) {
             System.out.println("Invalid input.");
             return;
@@ -22,7 +30,6 @@ public class ConsultationService {
         System.out.println("[5] Immunization");
         System.out.print("Select service: ");
 
-        // Check if the input is a number
         if (!input.hasNextInt()) {
             System.out.println("Please enter a number.");
             input.nextLine();
@@ -39,7 +46,6 @@ public class ConsultationService {
             "Immunization"
         };
 
-        // Validate service selection
         if (choice >= 1 && choice <= 5) {
             serviceName = services[choice - 1];
             System.out.println("Selected service: " + serviceName);
