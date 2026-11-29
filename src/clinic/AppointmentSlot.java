@@ -1,4 +1,5 @@
 package ClinicQ;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -15,6 +16,43 @@ public class AppointmentSlot {
                         LocalTime startTime, LocalTime endTime,
                         int capacity, int bookedCount) {
 
+        // Validate slot ID
+        if (slotID <= 0) {
+            System.out.println("Invalid slot ID.");
+            return;
+        }
+
+        // Validate slot date
+        if (slotDate == null) {
+            System.out.println("Slot date cannot be empty.");
+            return;
+        }
+
+        // Validate start and end times
+        if (startTime == null || endTime == null) {
+            System.out.println("Start time and end time cannot be empty.");
+            return;
+        }
+
+        // Validate that end time is later than start time
+        if (!endTime.isAfter(startTime)) {
+            System.out.println("End time must be later than start time.");
+            return;
+        }
+
+        // Validate slot capacity
+        if (capacity <= 0) {
+            System.out.println("Capacity must be greater than zero.");
+            return;
+        }
+
+        // Validate booked count
+        if (bookedCount < 0 || bookedCount > capacity) {
+            System.out.println("Invalid booked count.");
+            return;
+        }
+
+        // Assign values if all information is valid
         this.slotID = slotID;
         this.slotDate = slotDate;
         this.startTime = startTime;
@@ -52,17 +90,27 @@ public class AppointmentSlot {
     }
 
     public boolean reserveSlot() {
-        if (checkAvailability()) {
-            bookedCount++;
-            return true;
+
+        // Check if the slot is already full
+        if (bookedCount >= capacity) {
+            System.out.println("Appointment slot is already full.");
+            return false;
         }
 
-        return false;
+        // Increase booked count if a slot is available
+        bookedCount++;
+        return true;
     }
 
     public void releaseSlot() {
-        if (bookedCount > 0) {
-            bookedCount--;
+
+        // Prevent booked count from becoming negative
+        if (bookedCount <= 0) {
+            System.out.println("No booked appointments to release.");
+            return;
         }
+
+        // Decrease booked count
+        bookedCount--;
     }
 }
