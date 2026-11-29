@@ -10,6 +10,32 @@ public class QueueEntry {
 
     public QueueEntry(int queueID, int queueNumber,
                     String queueStatus, LocalDateTime checkInTime) {
+
+        // Validate queue ID
+        if (queueID <= 0) {
+            System.out.println("Invalid queue ID.");
+            return;
+        }
+
+        // Validate queue number
+        if (queueNumber <= 0) {
+            System.out.println("Invalid queue number.");
+            return;
+        }
+
+        // Validate queue status
+        if (queueStatus == null || queueStatus.length() == 0) {
+            System.out.println("Queue status cannot be empty.");
+            return;
+        }
+
+        // Validate check-in time
+        if (checkInTime == null) {
+            System.out.println("Invalid check-in time.");
+            return;
+        }
+
+        // Assign values if all information is valid
         this.queueID = queueID;
         this.queueNumber = queueNumber;
         this.queueStatus = queueStatus;
@@ -33,6 +59,16 @@ public class QueueEntry {
     }
 
     public void updateQueueStatus(String queueStatus) {
+
+        // Check if queue status is provided
+        if (queueStatus == null || queueStatus.length() == 0) {
+            System.out.println("Queue status cannot be empty.");
+            return;
+        }
+
+        // Update queue status if valid
         this.queueStatus = queueStatus;
+
+        System.out.println("Queue status updated successfully.");
     }
 }
