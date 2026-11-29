@@ -1,16 +1,45 @@
+
 package ClinicQ;
+
 public class ClinicPolicy {
 
-    public void displayPolicy() {
+    private String barangayEligibility;
+    private String patientVerification;
+    private String slotCapacity;
+    private String medicalUrgency;
 
+    public ClinicPolicy(String barangayEligibility,
+                        String patientVerification,
+                        String slotCapacity,
+                        String medicalUrgency) {
+
+        this.barangayEligibility = barangayEligibility;
+        this.patientVerification = patientVerification;
+        this.slotCapacity = slotCapacity;
+        this.medicalUrgency = medicalUrgency;
+    }
+
+    public String getBarangayEligibility() {
+        return barangayEligibility;
+    }
+
+    public String getPatientVerification() {
+        return patientVerification;
+    }
+
+    public String getSlotCapacity() {
+        return slotCapacity;
+    }
+
+    public String getMedicalUrgency() {
+        return medicalUrgency;
+    }
+
+    public void displayPolicy() {
         System.out.println("\n===== CLINIC POLICIES =====");
-        System.out.println("1. Only designated barangay residents");
-        System.out.println("   are eligible for online booking.");
-        System.out.println("2. Patient information must be verified");
-        System.out.println("   by authorized clinic staff.");
-        System.out.println("3. Appointment availability follows");
-        System.out.println("   clinic-configured slot capacity.");
-        System.out.println("4. Medical urgency is determined by");
-        System.out.println("   qualified clinic personnel.");
+        System.out.println("1. " + barangayEligibility);
+        System.out.println("2. " + patientVerification);
+        System.out.println("3. " + slotCapacity);
+        System.out.println("4. " + medicalUrgency);
     }
 }
