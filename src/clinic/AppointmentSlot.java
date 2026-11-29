@@ -1,4 +1,4 @@
-package ClinicQ;
+package clinic;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
