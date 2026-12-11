@@ -1,3 +1,4 @@
+
 package clinic;
 
 import java.time.LocalDate;
@@ -27,12 +28,22 @@ public class Appointment {
             return;
         }
 
+        // Validate accepted appointment status
+        if (!(status.equals("Pending") ||
+                status.equals("Booked") ||
+                status.equals("Cancelled") ||
+                status.equals("Completed"))) {
+            System.out.println("Invalid appointment status.");
+            return;
+        }
+
         // Assign values if the information is valid
         this.appointmentID = appointmentID;
         this.appointmentDate = appointmentDate;
         this.status = status;
     }
 
+    // Getters
     public int getAppointmentID() {
         return appointmentID;
     }
@@ -45,14 +56,19 @@ public class Appointment {
         return status;
     }
 
+    // Book appointment
     public void bookAppointment() {
         status = "Booked";
+        System.out.println("Appointment booked successfully.");
     }
 
+    // Cancel appointment
     public void cancelAppointment() {
         status = "Cancelled";
+        System.out.println("Appointment cancelled successfully.");
     }
 
+    // Update appointment status
     public void updateStatus(String status) {
 
         // Validate appointment status before updating
@@ -61,6 +77,16 @@ public class Appointment {
             return;
         }
 
+        // Validate accepted appointment status
+        if (!(status.equals("Pending") ||
+                status.equals("Booked") ||
+                status.equals("Cancelled") ||
+                status.equals("Completed"))) {
+            System.out.println("Invalid appointment status.");
+            return;
+        }
+
         this.status = status;
+        System.out.println("Appointment status updated successfully.");
     }
 }

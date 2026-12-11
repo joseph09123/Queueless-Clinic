@@ -1,8 +1,8 @@
 package clinic;
 
-public class ClinicStaff {
-    private int staffID;
-    private String fullName;
+// ClinicStaff inherits common person information from Person
+public class ClinicStaff extends Person {
+
     private String position;
 
     public ClinicStaff(int staffID, String fullName, String position) {
@@ -25,21 +25,27 @@ public class ClinicStaff {
             return;
         }
 
-        // Assign values if all information is valid
-        this.staffID = staffID;
-        this.fullName = fullName;
+        // Assign common person information from the parent class
+        if (!setPersonDetails(staffID, fullName)) {
+            return;
+        }
+
+        // Assign position if all information is valid
         this.position = position;
     }
 
+    // Maintains compatibility with existing code using getStaffID()
     public int getStaffID() {
-        return staffID;
-    }
-
-    public String getFullName() {
-        return fullName;
+        return getPersonID();
     }
 
     public String getPosition() {
         return position;
+    }
+
+    // Polymorphism: provides the specific person type
+    @Override
+    public String getPersonType() {
+        return "Clinic Staff";
     }
 }

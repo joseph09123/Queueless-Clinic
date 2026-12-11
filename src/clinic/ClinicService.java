@@ -1,19 +1,23 @@
+
 package clinic;
 
 import java.util.Scanner;
 
-public class ConsultationService {
+public class ClinicService {
 
     private String serviceName;
 
-    public ConsultationService() {
+    // Constructor
+    public ClinicService() {
         serviceName = "";
     }
 
+    // Getter
     public String getServiceName() {
         return serviceName;
     }
 
+    // Select consultation service
     public void selectService(Scanner input) {
 
         if (input == null) {
@@ -29,8 +33,11 @@ public class ConsultationService {
         System.out.println("[5] Immunization");
         System.out.print("Select service: ");
 
+        // Check if the input is a number
         if (!input.hasNextInt()) {
             System.out.println("Please enter a number.");
+
+            // Clear invalid input
             input.nextLine();
             return;
         }
@@ -45,10 +52,12 @@ public class ConsultationService {
             "Immunization"
         };
 
+        // Validate service selection
         if (choice >= 1 && choice <= 5) {
             serviceName = services[choice - 1];
             System.out.println("Selected service: " + serviceName);
         } else {
+            serviceName = "";
             System.out.println("Invalid service selection.");
         }
     }

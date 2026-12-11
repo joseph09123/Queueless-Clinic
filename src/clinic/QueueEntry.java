@@ -1,3 +1,4 @@
+
 package clinic;
 
 import java.time.LocalDateTime;
@@ -26,6 +27,15 @@ public class QueueEntry {
         // Validate queue status
         if (queueStatus == null || queueStatus.length() == 0) {
             System.out.println("Queue status cannot be empty.");
+            return;
+        }
+
+        // Validate accepted queue status
+        if (!(queueStatus.equals("Waiting") ||
+                queueStatus.equals("Serving") ||
+                queueStatus.equals("Completed") ||
+                queueStatus.equals("Cancelled"))) {
+            System.out.println("Invalid queue status.");
             return;
         }
 
@@ -63,6 +73,15 @@ public class QueueEntry {
         // Check if queue status is provided
         if (queueStatus == null || queueStatus.length() == 0) {
             System.out.println("Queue status cannot be empty.");
+            return;
+        }
+
+        // Validate accepted queue status
+        if (!(queueStatus.equals("Waiting") ||
+                queueStatus.equals("Serving") ||
+                queueStatus.equals("Completed") ||
+                queueStatus.equals("Cancelled"))) {
+            System.out.println("Invalid queue status.");
             return;
         }
 

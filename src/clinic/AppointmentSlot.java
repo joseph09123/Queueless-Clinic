@@ -1,3 +1,4 @@
+
 package clinic;
 
 import java.time.LocalDate;
@@ -25,6 +26,12 @@ public class AppointmentSlot {
         // Validate slot date
         if (slotDate == null) {
             System.out.println("Slot date cannot be empty.");
+            return;
+        }
+
+        // Validate that the slot date is not in the past
+        if (slotDate.isBefore(LocalDate.now())) {
+            System.out.println("Appointment slot date cannot be in the past.");
             return;
         }
 
@@ -61,6 +68,7 @@ public class AppointmentSlot {
         this.bookedCount = bookedCount;
     }
 
+    // Getters
     public int getSlotID() {
         return slotID;
     }
@@ -85,10 +93,12 @@ public class AppointmentSlot {
         return bookedCount;
     }
 
+    // Check if the appointment slot has available space
     public boolean checkAvailability() {
         return bookedCount < capacity;
     }
 
+    // Reserve an appointment slot
     public boolean reserveSlot() {
 
         // Check if the slot is already full
@@ -102,6 +112,7 @@ public class AppointmentSlot {
         return true;
     }
 
+    // Release a reserved appointment slot
     public void releaseSlot() {
 
         // Prevent booked count from becoming negative

@@ -1,9 +1,8 @@
-
 package clinic;
 
-public class Patient {
-    private int patientID;
-    private String fullName;
+// Patient inherits common person information from Person
+public class Patient extends Person {
+
     private String address;
     private String barangay;
     private String contactNumber;
@@ -11,8 +10,8 @@ public class Patient {
     private boolean eligibilityVerified;
 
     public Patient(int patientID, String fullName, String address,
-                   String barangay, String contactNumber,
-                   String classification, boolean eligibilityVerified) {
+                    String barangay, String contactNumber,
+                    String classification, boolean eligibilityVerified) {
 
         // Validate patient ID
         if (patientID <= 0) {
@@ -41,18 +40,21 @@ public class Patient {
         }
 
         if (!(classification.equals("Regular") ||
-              classification.equals("Senior") ||
-              classification.equals("PWD") ||
-              classification.equals("Pregnant") ||
-              classification.equals("Child") ||
-              classification.equals("Infant"))) {
+                classification.equals("Senior") ||
+                classification.equals("PWD") ||
+                classification.equals("Pregnant") ||
+                classification.equals("Child") ||
+                classification.equals("Infant"))) {
             System.out.println("Invalid patient classification.");
             return;
         }
 
+        // Assign common person information from the parent class
+        if (!setPersonDetails(patientID, fullName)) {
+            return;
+        }
+
         // Assign values if all information is valid
-        this.patientID = patientID;
-        this.fullName = fullName;
         this.address = address;
         this.barangay = barangay;
         this.contactNumber = contactNumber;
@@ -60,12 +62,9 @@ public class Patient {
         this.eligibilityVerified = eligibilityVerified;
     }
 
+    // Maintains compatibility with existing code using getPatientID()
     public int getPatientID() {
-        return patientID;
-    }
-
-    public String getFullName() {
-        return fullName;
+        return getPersonID();
     }
 
     public String getAddress() {
@@ -89,7 +88,7 @@ public class Patient {
     }
 
     public void updateProfile(String fullName, String address,
-                              String barangay, String contactNumber) {
+                                String barangay, String contactNumber) {
 
         // Validate patient information
         if (fullName == null || fullName.length() == 0 ||
@@ -106,7 +105,7 @@ public class Patient {
         }
 
         // Update profile if all information is valid
-        this.fullName = fullName;
+        updateFullName(fullName);
         this.address = address;
         this.barangay = barangay;
         this.contactNumber = contactNumber;
@@ -116,5 +115,11 @@ public class Patient {
 
     public void updateEligibility(boolean eligibilityVerified) {
         this.eligibilityVerified = eligibilityVerified;
+    }
+
+    // Polymorphism: provides the specific person type
+    @Override
+    public String getPersonType() {
+        return "Patient";
     }
 }
