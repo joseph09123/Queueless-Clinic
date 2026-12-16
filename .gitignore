@@ -1,0 +1,8 @@
+target/
+test-output/
+*.class
+.idea/
+.vscode/*.log
+clinicq-data/
+clinicq-settings.properties
+clinicq-settings.properties.tmp
