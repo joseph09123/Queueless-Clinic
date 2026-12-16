@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClinicQ | Doctor Portal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">+</span>
+    <span>Clinic<span class="brand-light">Q</span><small>DOCTOR PORTAL</small></span>
+  </a>
+  <a class="text-button" href="/">Home</a>
+</header>
+
+<main class="shell doctor-shell">
+
+  <section class="welcome">
+    <div>
+      <p class="eyebrow">CLINICAL WORKSPACE</p>
+      <h1>Doctor <span>workspace.</span></h1>
+      <p>Review the clinic schedule, monitor checked-in patients, and update consultation progress.</p>
+    </div>
+    <div class="date-chip" id="doctorToday"></div>
+  </section>
+
+  <section class="panel login-panel" id="doctorLoginPanel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">AUTHORIZED DOCTORS</p>
+        <h2>Doctor sign in</h2>
+      </div>
+    </div>
+
+    <form id="doctorLoginForm" class="stack-form">
+      <label>
+        Doctor username
+        <input name="username" required autocomplete="username">
+      </label>
+
+      <label>
+        Password
+        <input name="password" type="password" required autocomplete="current-password">
+      </label>
+
+      <button class="primary" type="submit">Sign in to Doctor Portal →</button>
+    </form>
+
+    <p class="message" id="doctorLoginMessage" aria-live="polite"></p>
+    <p class="auth-links"><a href="/">Back to home</a></p>
+    <p class="hint">Doctor accounts are created and managed by the clinic administrator. Public doctor registration is disabled.</p>
+  </section>
+
+  <section id="doctorDashboard" hidden>
+
+    <div class="dashboard-head">
+      <div>
+        <p class="eyebrow">DOCTOR DASHBOARD</p>
+        <h2 id="doctorGreeting">Consultation overview</h2>
+        <p class="muted">Only consultation progress can be changed here. Staff handles patient check-in and queue administration.</p>
+      </div>
+
+      <div class="doctor-head-actions">
+        <button class="text-button" id="doctorRefresh" type="button">Refresh ↻</button>
+        <button class="text-button" id="doctorLogout" type="button">Sign out ↗</button>
+      </div>
+    </div>
+
+    <section class="stats doctor-stats">
+
+      <article class="stat">
+        <span>Today's appointments</span>
+        <strong id="doctorTodayCount">0</strong>
+        <small>Scheduled for today</small>
+      </article>
+
+      <article class="stat">
+        <span>Awaiting consultation</span>
+        <strong id="doctorWaitingCount">0</strong>
+        <small>Checked in</small>
+      </article>
+
+      <article class="stat">
+        <span>In consultation</span>
+        <strong id="doctorActiveCount">0</strong>
+        <small>Currently being served</small>
+      </article>
+
+      <article class="stat">
+        <span>Completed today</span>
+        <strong id="doctorCompletedCount">0</strong>
+        <small>Consultations finished</small>
+      </article>
+
+    </section>
+
+    <div class="doctor-grid">
+
+      <section class="panel doctor-main-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CONSULTATION SCHEDULE</p>
+            <h2>Appointments</h2>
+            <p class="muted">Use the filters to find a scheduled patient.</p>
+          </div>
+        </div>
+
+        <div class="doctor-filters">
+
+          <label>
+            Appointment date
+            <input id="doctorDateFilter" type="date">
+          </label>
+
+          <label>
+            Search
+            <input id="doctorSearch" type="search" placeholder="Service, booking or patient ID">
+          </label>
+
+          <label>
+            Status
+            <select id="doctorStatusFilter">
+              <option value="ALL">All statuses</option>
+              <option>Booked</option>
+              <option>Check-in</option>
+              <option>In Consultation</option>
+              <option>Done</option>
+              <option>Cancelled</option>
+              <option>No-Show</option>
+            </select>
+          </label>
+
+        </div>
+
+        <div id="doctorAppointmentList" class="queue-list doctor-appointments"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LIVE CLINIC QUEUE</p>
+            <h2>Checked-in patients</h2>
+            <p class="muted">Queue status is managed by Staff.</p>
+          </div>
+        </div>
+
+        <div id="doctorQueueList" class="queue-list"></div>
+      </section>
+
+    </div>
+
+    <p class="message" id="doctorMessage" aria-live="polite"></p>
+
+  </section>
+
+  <div class="modal-overlay" id="doctorPatientModal" hidden>
+    <section class="panel patient-details-modal" role="dialog" aria-modal="true" aria-labelledby="patientModalTitle">
+
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">PATIENT RECORD</p>
+          <h2 id="patientModalTitle">Patient Information</h2>
+          <p class="muted">Patient details and appointment information.</p>
+        </div>
+
+        <button class="text-button" id="closePatientModal" type="button" aria-label="Close patient information">✕</button>
+      </div>
+
+      <div id="doctorPatientDetails" aria-live="polite">
+        <p class="muted">Select a patient to view their information.</p>
+      </div>
+
+      <div class="doctor-modal-actions">
+        <button class="text-button" id="closePatientModalBottom" type="button">Close</button>
+      </div>
+
+    </section>
+  </div>
+
+  <footer>ClinicQ <span>·</span> Doctor Portal</footer>
+
+</main>
+
+<script src="/password-toggle.js" defer></script>
+<script src="/doctor.js"></script>
+
+</body>
+</html>
